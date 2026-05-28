@@ -21,7 +21,7 @@ resource "aws_iam_role_policy_attachment" "eks" {
 
 resource "aws_eks_cluster" "eks" {
   name     = "my-eks-cluster"
-  version  = var.version
+  version  = "1.30"
   role_arn = aws_iam_role.eks.arn
 
   vpc_config {
