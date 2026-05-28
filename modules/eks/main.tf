@@ -29,9 +29,7 @@ resource "aws_eks_cluster" "eks" {
     endpoint_public_access  = true
     public_access_cidrs     = ["${chomp(data.http.my_public_ip.response_body)}/32"]
 
-    subnet_ids = [
-      concat(var.public_subnet_ids, var.private_subnet_ids)
-    ]
+    subnet_ids = concat(var.public_subnet_ids, var.private_subnet_ids)
   }
 
   access_config {
