@@ -15,3 +15,10 @@ module "vpc" {
   source = "./modules/vpc"
   # vpc_cidr = "10.0.0.0/16"
 }
+
+module "eks" {
+  source = "./modules/eks"
+
+  public_subnet_ids  = module.vpc.public_subnet_ids
+  private_subnet_ids = module.vpc.private_subnet_ids
+}

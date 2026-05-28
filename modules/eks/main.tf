@@ -30,9 +30,7 @@ resource "aws_eks_cluster" "eks" {
     public_access_cidrs     = ["${chomp(data.http.my_public_ip.response_body)}/32"]
 
     subnet_ids = [
-      aws_subnet.public_01.id,
-      aws_subnet.public_02.id,
-      aws_subnet.private.id
+      concat(var.public_subnet_ids, var.private_subnet_ids)
     ]
   }
 
