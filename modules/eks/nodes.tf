@@ -27,7 +27,7 @@ resource "aws_iam_role_policy_attachment" "ec2_container_registry_read_only" {
 
 resource "aws_eks_node_group" "general" {
   cluster_name    = aws_eks_cluster.eks.name
-  version         = "1.30"
+  version         = "1.35"
   node_group_name = "general"
   node_role_arn   = aws_iam_role.nodes.arn
 

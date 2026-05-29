@@ -21,7 +21,7 @@ resource "aws_iam_role_policy_attachment" "eks" {
 
 resource "aws_eks_cluster" "eks" {
   name     = "my-eks-cluster"
-  version  = "1.30"
+  version  = "1.35"
   role_arn = aws_iam_role.eks.arn
 
   vpc_config {
@@ -34,7 +34,7 @@ resource "aws_eks_cluster" "eks" {
 
   access_config {
     authentication_mode                         = "API"
-    bootstrap_cluster_creator_admin_permissions = false
+    bootstrap_cluster_creator_admin_permissions = true
   }
 
   depends_on = [aws_iam_role_policy_attachment.eks]
